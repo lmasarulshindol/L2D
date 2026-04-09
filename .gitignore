@@ -1,0 +1,20 @@
+node_modules/
+dist/
+public/Core/
+public/Resources/
+public/Framework/
+vendor/Framework/
+vendor/CubismWebSamples/
+vendor/Core/live2dcubismcore.js
+vendor/Core/live2dcubismcore.min.js
+# SDK zip 展開一式（リポジトリにコミットしない場合）
+vendor/Core/CubismSdkForWeb*/
+*.log
+sdk-sample.zip
+easy-cl2d-*.tgz
+oh-my-live2d-*.tgz
+package/
+live2d_refs.txt
+
+# レイヤー分け作業用（バイナリが大きいためリポジトリに含めない）
+*.psd

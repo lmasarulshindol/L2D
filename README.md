@@ -42,6 +42,14 @@ GitHub には **Core バイナリ**（`live2dcubismcore.js` 等）が含まれ�
 npm run copy_resources
 ```
 
+### 自前モデル（藤優真 / Yuma など）
+
+公式サンプルに加えて **自分で書き出した model3 一式**を載せる場合は、**`custom/Resources/<モデルID>/`** に置きます。`npm run copy_resources` の最後に **`public/Resources/<モデルID>/` へ上書きマージ**されます（公式の Haru 等はそのまま残ります）。
+
+- 例: [`custom/Resources/Yuma/README.txt`](custom/Resources/Yuma/README.txt) — 藤優真用。レイヤー一覧は [`custom/Resources/Yuma/psd_layers.txt`](custom/Resources/Yuma/psd_layers.txt)（`scripts/extract_psd_layers.py` で再生成可）。
+- **`src/lappdefine.ts` の `ModelDir`** にディレクトリ名（例: `'Yuma'`）を追加する。
+- ディレクトリ名と **`*.model3.json` のファイル名**は一致させること（例: `Yuma/Yuma.model3.json`）。
+
 ## 開発サーバー
 
 ```bash

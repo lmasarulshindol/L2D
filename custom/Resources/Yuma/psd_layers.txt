@@ -1,0 +1,15 @@
+# Source: 藤優真.psd
+# Size: 1138 x 3522 px
+
+立ち絵_表情差分 (group)
+  立ち絵_照れ (smartobject)
+  立ち絵_悲哀 (smartobject)
+  立ち絵_笑顔 (smartobject)
+  立ち絵_怒り (smartobject)
+  立ち絵_通常 (smartobject)
+バストアップ_表情差分 (group)
+  バストアップ_照れ (smartobject)
+  バストアップ_悲哀 (smartobject)
+  バストアップ_笑顔 (smartobject)
+  バストアップ_怒り (smartobject)
+  バストアップ_通常 (smartobject)

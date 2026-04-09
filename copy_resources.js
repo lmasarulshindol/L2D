@@ -113,6 +113,37 @@ function copyIfExists(entry) {
 
 publicResources.forEach(copyIfExists);
 
+/**
+ * custom/Resources/ 配下の各フォルダを public/Resources/ にマージする（上書き）。
+ * 公式サンプルに加えて自前の model3 一式（藤優真/Yuma など）を置くため。
+ */
+function mergeCustomResources() {
+  const customRoot = path.join(root, "custom/Resources");
+  const publicRes = path.join(root, "public/Resources");
+  if (!fs.existsSync(customRoot)) {
+    return;
+  }
+  if (!fs.existsSync(publicRes)) {
+    fs.mkdirSync(publicRes, { recursive: true });
+  }
+  for (const name of fs.readdirSync(customRoot)) {
+    const srcPath = path.join(customRoot, name);
+    if (!fs.statSync(srcPath).isDirectory()) {
+      continue;
+    }
+    const dstPath = path.join(publicRes, name);
+    if (fs.existsSync(dstPath)) {
+      fs.rmSync(dstPath, { recursive: true });
+    }
+    copyDirRecursive(srcPath, dstPath);
+    console.log(
+      `[copy_resources] merged custom: ${path.relative(root, srcPath)} -> ${path.relative(root, dstPath)}`
+    );
+  }
+}
+
+mergeCustomResources();
+
 const coreJs = path.join(root, "public/Core/live2dcubismcore.js");
 if (!fs.existsSync(coreJs)) {
   console.warn(
